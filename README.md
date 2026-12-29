@@ -1,35 +1,14 @@
-# Илья Сидорычев · QA Automation & Data QA
+# Илья Сидорычев | QA Automation Engineer — Java / Python
 
-Пишу автотесты для веб-интерфейсов и REST API на **Java и Python**. С помощью **SQL и PostgreSQL** проверяю, как данные проходят путь от исходных файлов до аналитических витрин и как ошибки в заказах влияют на выручку.
+Разрабатываю **UI- и REST API-автотесты на Java и Python**. Работаю с Selenium, REST Assured, Pytest, Requests, SQL и PostgreSQL. Использую GitHub Actions для CI и Allure Report для анализа результатов тестирования.
 
-Ищу первую работу в тестировании по направлениям **Junior QA Automation**, **Data QA** и **ETL Testing**. Живу в Санкт-Петербурге. Рассматриваю удалённую работу, гибридный формат, офис и оплачиваемые стажировки.
+В портфолио — самостоятельные проекты автоматизации American Eagle на Java и Python, API-тестирование в Postman, SQL-проверки на PostgreSQL и Docker, а также ручное тестирование с QA-документацией.
+
+Ищу первую коммерческую позицию **Junior QA / Automation QA Engineer**. Санкт-Петербург · рассматриваю удалённый, офисный и гибридный формат, а также стажировку.
 
 **[Telegram](https://t.me/Ilya_S_1985)** · **[Email](mailto:ISmeneger@yandex.ru)** · **[Хабр Карьера](https://career.habr.com/ismeneger)**
 
-## [American Eagle — Data Quality & ETL Testing](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL)
-
-[![ETL CI](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/actions/workflows/ci.yml)
-
-В учебном проекте на синтетических данных интернет-магазина проверяю загрузку одного пакета из файлов CSV и JSON, а также через локальный REST API. Сверяю исходные записи с таблицами PostgreSQL и проверяю продажи по дням, товарам и покупателям.
-
-**Как одна запись изменила выручку на 99,85 USD.** В поле количества товара пришло `1e0`. По правилам проекта запись в экспоненциальной форме недопустима. При загрузке из файла заказ отклонялся, а при передаче через API значение превращалось в `1`. Повторная загрузка того же пакета ошибочно включала заказ в выручку. После [исправления сериализации](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/commit/9ac4164a46148b747050bc1446066bd1b50eb0bb) оба способа загрузки отклоняют заказ и две его позиции. [Сквозной тест](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/tests/integration/test_api.py) проверяет, что повторная загрузка не добавляет строк и выручка пакета остаётся нулевой.
-
-В [контрольном запуске CI](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/actions/runs/52612851120) прошли **692 теста pytest**. Из них **471** можно запустить без PostgreSQL. Отдельно в Postman выполнены **42 проверки** для 14 запросов.
-
-[Быстрый запуск](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL#локальный-запуск) · [Правила качества данных](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/docs/DATA_QUALITY_RULES.md) · [SQL-сверка витрин](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/sql/checks/04_verify_mart.sql) · [REST API и Postman](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/docs/REST_API.md#postman)
-
-## Другие проекты American Eagle
-
-| Проект | Что проверяю | Результаты |
-|---|---|---|
-| [Java · UI и API](https://github.com/ISmeneger/American_Eagle_java_automation) | Авторизация, наличие товара и операции с корзиной. JUnit 5, Selenium, REST Assured | [Allure](https://ismeneger.github.io/American_Eagle_java_automation/) |
-| [Python · UI и API](https://github.com/ISmeneger/American_Eagle_python_automation) | Поиск, фильтры, цены и итоговая стоимость корзины. pytest, Selenium, Requests | [Allure](https://ismeneger.github.io/American_Eagle_python_automation/) |
-| [SQL и PostgreSQL](https://github.com/ISmeneger/American_Eagle_SQL_QA) | Связи между таблицами, суммы заказов, ограничения и откат транзакций | [10 сценариев](https://github.com/ISmeneger/American_Eagle_SQL_QA/blob/main/docs/SQL_TESTING.md) |
-| [Postman](https://github.com/ISmeneger/American_Eagle_Postman_API_Tests) | Гостевая корзина, авторизация и обработка некорректных запросов | [Collection Runner](https://github.com/ISmeneger/American_Eagle_Postman_API_Tests/blob/main/images/postman-runner-results.png) |
-| [Ручное тестирование](https://github.com/ISmeneger/QA_Test_Documentation) | Требования, тест-кейсы и покрытие ручных сценариев автотестами | [Матрица трассируемости](https://github.com/ISmeneger/QA_Test_Documentation/blob/main/coverage/REQUIREMENTS_TRACEABILITY_MATRIX.md) |
-
-<details>
-<summary>Java и Python · архитектура автотестов, запуск в CI и ограничения сайта</summary>
+## Основные проекты
 
 ### [American Eagle — Java UI & API Automation](https://github.com/ISmeneger/American_Eagle_java_automation)
 
@@ -53,16 +32,24 @@
 - **API:** отдельные клиенты для Token, Browse, Inventory и Bag; позитивные и негативные сценарии; проверка жизненного цикла корзины и нескольких разных товаров.
 - **UI:** поиск, каталог, фильтрация, сортировка, формы и корзина; проверка цены товара, количества и итоговой стоимости.
 - **Инженерные решения:** fixtures для подготовки и очистки состояния; динамические данные; explicit waits, `safe_click()` и повторное получение элементов после изменения DOM; централизованная обработка cookies, региональных окон и двух типов Bloomreach popup (включая Shadow DOM); `Decimal` для проверки цен.
-- **CI и отчётность:** независимые API/UI jobs, headless Chrome, GitHub Secrets, единый Allure Report с историей и диагностическими вложениями для UI-падений. **Пример запуска CI от 16.10.2026:** 52 сценария — 47 passed, 4 skipped, 1 xfailed, без неожиданных падений.
+- **CI и отчётность:** независимые API/UI jobs, headless Chrome, GitHub Secrets, единый Allure Report с историей и диагностическими вложениями для UI-падений. **Последний подтверждённый CI от 16.10.2026:** 52 сценария — 47 passed, 4 skipped, 1 xfailed, без неожиданных падений.
 
 **[Код и инструкция запуска](https://github.com/ISmeneger/American_Eagle_python_automation)** · **[CI-запуски](https://github.com/ISmeneger/American_Eagle_python_automation/actions)** · **[Allure Report](https://ismeneger.github.io/American_Eagle_python_automation/)**
 
 В обоих проектах есть тест-планы и описание ограничений внешнего сайта. Сценарии, заблокированные anti-bot-защитой, и известные особенности поведения отмечены отдельно. Результаты запусков доступны в CI и Allure. American Eagle — динамический production-сайт, поэтому повторные локальные и CI-запуски могут потребовать адаптации тестов к изменениям интерфейса, товаров или защиты.
 
-</details>
+### [American Eagle — Data Quality & ETL Testing](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL)
 
-<details>
-<summary>Postman, ручное тестирование и SQL · сценарии и результаты</summary>
+**Python 3.12 · pytest · pandas · PostgreSQL 16 · SQLAlchemy · Requests · Docker · Allure · GitHub Actions**
+
+Самостоятельный проект по тестированию качества данных и ETL-процессов на синтетических данных интернет-магазина. Проверил, как ошибки в заказах влияют на выручку в аналитических отчётах.
+
+- **Загрузка данных.** Реализовал чтение CSV и JSON, а также получение тех же данных через локальный REST API с пагинацией.
+- **Проверки в PostgreSQL.** Автоматизировал сверку данных между слоями RAW, CORE и MART. Проверил повторную загрузку без дублирования записей и откат транзакций при сбоях.
+- **Регрессионный тест.** При передаче через API значение `1e0` в поле количества превращалось в `1`. Из-за этого повторная загрузка ошибочно увеличивала выручку на 99,85 USD. Исправил сериализацию и добавил сквозную проверку для обоих способов загрузки.
+- **Результаты.** В [контрольном запуске GitHub Actions](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/actions/runs/52612851120) прошли 692 теста pytest. Отдельно в Postman Collection Runner прошли 42 проверки для 14 запросов.
+
+**[Код и инструкция запуска](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL)** · **[Правила качества данных](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/docs/DATA_QUALITY_RULES.md)** · **[REST API и Postman](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/blob/main/docs/REST_API.md)** · **[CI-запуски](https://github.com/ISmeneger/American_Eagle_Data_Quality_ETL/actions/workflows/ci.yml)**
 
 ### [American Eagle — Postman API Testing](https://github.com/ISmeneger/American_Eagle_Postman_API_Tests)
 
@@ -105,10 +92,7 @@
 
 **[SQL-запросы и инструкция запуска](https://github.com/ISmeneger/American_Eagle_SQL_QA)** · **[Результаты тестирования](https://github.com/ISmeneger/American_Eagle_SQL_QA/blob/main/docs/SQL_TESTING.md)**
 
-</details>
-
-<details>
-<summary>Учебная практика · ИТМО и DemoQA</summary>
+## Учебная практика
 
 ### [ИТМО — DemoQA Python UI Automation](https://github.com/ISmeneger/ITMO_Automation_Demoqa)
 
@@ -122,13 +106,10 @@
 
 **[Код и инструкция запуска](https://github.com/ISmeneger/ITMO_Automation_Demoqa)** · **[Известные дефекты и ограничения](https://github.com/ISmeneger/ITMO_Automation_Demoqa/blob/master/KNOWN_ISSUES.md)**
 
-</details>
-
 ## Практические навыки
 
 | Направление | Инструменты и подходы |
 |---|---|
-| Data QA и ETL | pandas, SQLAlchemy, PostgreSQL, Docker Compose, сверка RAW → CORE → MART, контроль повторной загрузки и отката транзакций |
 | Java AQA | Java, JUnit 5, REST Assured, Selenium, Gradle, AssertJ, Awaitility |
 | Python AQA | Python, Pytest, Requests, Selenium, fixtures, markers |
 | REST API | HTTP, REST, JSON, Postman, JavaScript assertions, OAuth 2.0, Bearer Token, Postman Vault, позитивные и негативные проверки, E2E-сценарии |
